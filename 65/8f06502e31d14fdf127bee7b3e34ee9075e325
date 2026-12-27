@@ -1,0 +1,27 @@
+README.md
+  s_1cce8839c4497e::t_803dd7858551dd 66-67
+.github/dependabot.yml
+  s_1cce8839c4497e::t_f2a56499d5c7d7 1-11
+.github/workflows/security.yml
+  s_1cce8839c4497e::t_eaca9da6435480 1-91
+.plumber.yaml
+  s_1cce8839c4497e::t_ad7916303180f4 1-2
+tools/check-vendor.sh
+  s_1cce8839c4497e::t_b4861f6ba51a65 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "658f06502e31d14fdf127bee7b3e34ee9075e325",
+  "prompts": {},
+  "sessions": {
+    "s_1cce8839c4497e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "49ced424-c6c6-479b-8fd7-1191c1bf9cfe",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "YouKyi <53575713+YouKyi@users.noreply.github.com>"
+    }
+  }
+}

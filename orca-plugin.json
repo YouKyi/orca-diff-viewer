@@ -1,0 +1,34 @@
+{
+  "manifestVersion": 2,
+  "id": "diff-viewer",
+  "name": "Diff Viewer",
+  "version": "0.1.0",
+  "description": "Read diffs in a full tab: .diff and .patch files, Git changes, commits, ref comparisons, pairs of files and GitHub pull requests. Filterable file tree, search across the diff, unified or side by side.",
+  "author": { "name": "YouKyi", "url": "https://github.com/YouKyi" },
+  "repository": "https://github.com/YouKyi/orca-diff-viewer",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": { "path": "assets/unified.png", "alt": "A diff of seven files in unified view, with the file tree on the left" },
+  "screenshots": [{ "path": "assets/side-by-side.png", "alt": "The same diff side by side, with changed words highlighted" }],
+  "engines": { "orca": ">=1.4.257" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker/main.ts",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "diff",
+        "title": "Diff",
+        "extensions": [".diff", ".patch", ".diffview"],
+        "entry": "editor/index.html",
+        "frame": "isolated"
+      }
+    ],
+    "commands": [{ "id": "open", "title": "Diff: open changes", "when": "workspace" }],
+    "keybindings": [{ "command": "open", "key": "Mod+Alt+G", "when": "workspace" }],
+    "statusBarItems": [
+      { "id": "open", "text": "Diff", "icon": "file-text", "tooltip": "Open the changes in Diff Viewer", "command": "open" }
+    ]
+  },
+  "capabilities": [{ "kind": "workspace:read" }, { "kind": "workspace:write" }, { "kind": "storage:own" }]
+}

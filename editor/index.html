@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Diff Viewer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-side" viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.5" /><path d="M6 3v10" /></symbol>
+      <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25" /><path d="m10.2 10.2 3.3 3.3" /></symbol>
+      <symbol id="i-up" viewBox="0 0 16 16"><path d="m4 10 4-4 4 4" /></symbol>
+      <symbol id="i-down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13.2 8a5.2 5.2 0 1 1-1.6-3.75M13.4 2v2.9h-2.9" /></symbol>
+      <symbol id="i-unified" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" /></symbol>
+      <symbol id="i-split" viewBox="0 0 16 16"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.5" /><path d="M8 3v10" /></symbol>
+    </svg>
+    <header id="bar">
+      <button id="toggle-side" class="glass round" title="Show or hide files (b)" aria-label="Show or hide files"><svg><use href="#i-side" /></svg></button>
+      <button id="source" class="glass" title="Choose what to compare (o)" aria-haspopup="dialog">
+        <b id="label">Loading…</b><span id="stats"></span><svg><use href="#i-down" /></svg>
+      </button>
+      <span id="status" class="glass" role="status"></span>
+      <span class="grow"></span>
+      <div id="find" class="glass">
+        <button id="find-open" class="round" title="Search (/)" aria-label="Search"><svg><use href="#i-search" /></svg></button>
+        <input id="query" type="search" placeholder="Search the diff" aria-label="Search the diff" spellcheck="false" />
+        <span id="hits" aria-live="polite"></span>
+        <button id="hit-prev" class="round" title="Previous match (Shift+Enter)" aria-label="Previous match"><svg><use href="#i-up" /></svg></button>
+        <button id="hit-next" class="round" title="Next match (Enter)" aria-label="Next match"><svg><use href="#i-down" /></svg></button>
+      </div>
+      <div id="layout" class="glass" role="group" aria-label="Layout">
+        <i id="thumb"></i>
+        <button id="unified" title="Unified view (s)" aria-label="Unified view"><svg><use href="#i-unified" /></svg><span>Unified</span></button>
+        <button id="split" title="Side by side view (s)" aria-label="Side by side view"><svg><use href="#i-split" /></svg><span>Side by side</span></button>
+      </div>
+      <button id="refresh" class="glass round" title="Refresh (r)" aria-label="Refresh"><svg><use href="#i-refresh" /></svg></button>
+    </header>
+    <nav id="side" class="glass" aria-label="Changed files">
+      <input id="filter" type="search" placeholder="Filter files" aria-label="Filter files" spellcheck="false" />
+      <div id="statuses" role="group" aria-label="Filter by status"></div>
+      <div id="tree"><i id="marker" hidden></i><div id="files"></div></div>
+      <div id="grip" role="separator" aria-orientation="vertical" aria-label="File list width" tabindex="0"></div>
+    </nav>
+    <div id="edge"></div>
+    <div id="sticky" class="glass" hidden></div>
+    <div id="scroll" tabindex="0" aria-label="Diff"><div id="rows"></div></div>
+    <div id="hbar" aria-hidden="true"><div></div></div>
+    <div id="message" hidden></div>
+    <dialog id="picker" class="glass" aria-label="Choose what to compare"><div id="sheet"></div></dialog>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

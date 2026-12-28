@@ -63,6 +63,8 @@ orca plugin dev watch .
 
 There is no build step. `editor/vendor/hljs.js` is [highlight.js](https://highlightjs.org)
 (BSD-3-Clause, see `editor/vendor/hljs.LICENSE`), packed by `tools/vendor-hljs.mjs`.
+`sh tools/check-vendor.sh` checks that copy against npm and known vulnerabilities; CI runs it on every
+pull request, with Gitleaks, CodeQL and [Plumber](https://github.com/getplumber/plumber).
 
 ## License
 
